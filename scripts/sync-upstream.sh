@@ -49,6 +49,9 @@ if [ -z "$PUSH_TOKEN" ]; then
     echo "$LOG_PREFIX no token verifying as niemst after 3 attempts — aborting push" >&2
     exit 75  # EX_TEMPFAIL: transient shared-gh-state race, next scheduled run retries
 fi
-git push "https://x-access-token:${PUSH_TOKEN}@github.com/niemst/stash.git" main --force-with-lease
+# A push to a raw URL has no remote-tracking ref, so a bare --force-with-lease
+# always fails with "stale info". Pin the lease to the origin/main fetched above.
+git push "https://x-access-token:${PUSH_TOKEN}@github.com/niemst/stash.git" main \
+    --force-with-lease="main:$(git rev-parse origin/main)"
 
 echo "$LOG_PREFIX $(date -u +%Y-%m-%dT%H:%M:%SZ) synced $(git rev-parse --short HEAD)"
