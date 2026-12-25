@@ -17,10 +17,10 @@ services:
       retries: 5
     restart: unless-stopped
 
-  # Stash MCP server + background consolidation
+  # Stash MCP server
   stash:
     build: .
-    command: ["mcp", "serve", "--host", "0.0.0.0", "--port", "18080", "--with-consolidation"]
+    command: ["mcp", "serve", "--host", "0.0.0.0", "--port", "18080"]
     ports:
       - "18080:18080"
     # host.docker.internal reaches the macOS host (embed server); host-gateway

@@ -61,7 +61,7 @@ Example prompts to your agent:
 
 ## 4. Background consolidation
 
-When started with `mcp serve --with-consolidation` (the Docker Compose default), Stash consolidates in the background. You can also trigger manually via the `consolidate` MCP tool or CLI:
+When started with `mcp serve --with-consolidation`, Stash consolidates in the background. Docker Compose does not set this flag: add it when `STASH_OPENAI_BASE_URL` serves a chat model for `STASH_REASONER_MODEL`. You can also trigger manually via the `consolidate` MCP tool or CLI:
 
 ```bash
 docker compose exec stash /stash consolidate run
